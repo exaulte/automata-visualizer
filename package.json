@@ -1,0 +1,12 @@
+{
+  "name": "automata-visualizer",
+  "version": "1.0.0",
+  "description": "Build a DFA or NFA and watch it accept or reject a string step by step. Subset construction and DFA minimization included.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

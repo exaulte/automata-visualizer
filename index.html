@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automata Visualizer — DFA / NFA simulator</title>
+  <meta name="description" content="Build a DFA or NFA and watch it accept or reject a string step by step. Subset construction and DFA minimization included." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Automata Visualizer</h1>
+    <p>Build a DFA or NFA and watch it accept or reject a string step by step —
+       with subset construction (NFA&nbsp;→&nbsp;DFA) and DFA minimization.</p>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-label="Controls">
+      <label for="preset">Preset</label>
+      <select id="preset"></select>
+
+      <label for="editor">Automaton definition (JSON)</label>
+      <textarea id="editor" rows="16" spellcheck="false" aria-describedby="errors"></textarea>
+      <div class="row">
+        <button id="apply" type="button">Apply definition</button>
+        <span id="machine-summary" class="muted"></span>
+      </div>
+      <ul id="errors" class="errors" hidden></ul>
+
+      <label for="input-string">Input string</label>
+      <input id="input-string" type="text" autocomplete="off" spellcheck="false" />
+      <div id="tape" class="tape" aria-label="Input tape"></div>
+
+      <div class="row stepper">
+        <button id="reset" type="button" title="Back to start">⏮ Reset</button>
+        <button id="back" type="button">◀ Step back</button>
+        <button id="play" type="button">▶ Play</button>
+        <button id="forward" type="button">Step forward ▶</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel stage" aria-label="State diagram">
+      <h2 id="diagram-title">State diagram</h2>
+      <div id="diagram"></div>
+      <p class="legend muted">
+        <span class="swatch current"></span> current state(s) ·
+        double circle = accept state · arrow from nowhere = start state
+      </p>
+
+      <h3>Transition table</h3>
+      <div id="table" class="table-wrap"></div>
+
+      <h3>Subset construction (equivalent DFA)</h3>
+      <div id="subset-table" class="table-wrap"></div>
+
+      <h3>Minimized DFA</h3>
+      <p id="minimized-note" class="muted"></p>
+      <div id="minimized-table" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="muted">
+    Dependency-free HTML/CSS/JS. Engine in <code>src/automaton.js</code>, tested with <code>node --test</code>.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
